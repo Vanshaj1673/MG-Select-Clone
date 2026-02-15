@@ -1107,6 +1107,9 @@ label {
   stroke: #ffffff;
   stroke-width: 1;
 }
+.mode-toggle__night {
+  display: none;
+}
 
 .welcome {
   background: #f5f5f5;

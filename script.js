@@ -4,7 +4,6 @@ const heroVideo = document.querySelector(".hero__video");
 const soundToggle = document.getElementById("soundToggle");
 const soundIcon = document.getElementById("soundIcon");
 let isMuted = true;
-
 if (soundToggle && heroVideo) {
   soundToggle.addEventListener("click", () => {
     isMuted = !isMuted;
@@ -12,7 +11,6 @@ if (soundToggle && heroVideo) {
     soundIcon.src = isMuted ? "assets/svg/sound_off.svg" : "assets/svg/sound_on.svg";
   });
 }
-
 const carData = {
   cyberster: {
     title: "MG Cyberster",
@@ -31,9 +29,7 @@ const carData = {
     nightBg: "assets/night-bg.webp"
   }
 };
-
 let isNightMode = false;
-
 function preloadImages() {
   Object.values(carData).forEach(car => {
     new Image().src = car.dayCar;
@@ -43,7 +39,6 @@ function preloadImages() {
   });
 }
 preloadImages();
-
 const carSwiper = new Swiper('.inventory__swiper', {
   effect: 'slide',
   speed: 600,
@@ -60,22 +55,17 @@ const carSwiper = new Swiper('.inventory__swiper', {
     }
   }
 });
-
 function updateBackground(realIndex) {
   const slides = document.querySelectorAll('.inventory__swiper .swiper-slide:not(.swiper-slide-duplicate)');
   let slide = slides[realIndex] || document.querySelector(`.inventory__swiper .swiper-slide[data-swiper-slide-index="${realIndex}"]`);
   if (!slide) return;
-
   const carKey = slide.getAttribute('data-car');
   const data = carData[carKey];
   if (!data) return;
-
   const nextBgImage = isNightMode ? data.nightBg : data.dayBg;
   const bgCurrent = document.querySelector('.inventory__bg--current');
   const bgNext = document.querySelector('.inventory__bg--next');
-
   bgNext.style.backgroundImage = `url(${nextBgImage})`;
-
   gsap.to(bgNext, {
     opacity: 1,
     duration: 0.5,
@@ -86,19 +76,15 @@ function updateBackground(realIndex) {
     }
   });
 }
-
 function updateCarContent(realIndex) {
   const slides = document.querySelectorAll('.inventory__swiper .swiper-slide:not(.swiper-slide-duplicate)');
   let slide = slides[realIndex] || document.querySelector(`.inventory__swiper .swiper-slide[data-swiper-slide-index="${realIndex}"]`);
   if (!slide) return;
-
   const carKey = slide.getAttribute('data-car');
   const data = carData[carKey];
   if (!data) return;
-
   const titleEl = document.getElementById('carTitle');
   const descEl = document.getElementById('carDesc');
-
   if (titleEl && descEl) {
     gsap.to([titleEl, descEl], {
       opacity: 0,
@@ -111,7 +97,6 @@ function updateCarContent(realIndex) {
     });
   }
 }
-
 function updateProgressBar(realIndex) {
   const progressFill = document.getElementById('carProgressFill');
   if (!progressFill) return;
@@ -123,26 +108,21 @@ function updateProgressBar(realIndex) {
     progressFill.style.width = '50%';
   }
 }
-
-
 const modeToggle = document.getElementById("modeToggle");
 const globalHeader = document.getElementById("globalHeader");
 const globalLogo = document.getElementById("globalLogo");
 const hamburgers = document.querySelectorAll(".hamburger");
-
 if (modeToggle) {
   modeToggle.addEventListener("click", () => {
     isNightMode = !isNightMode;
     applyMode();
   });
 }
-
 function applyMode() {
   const dayIcon = document.getElementById("modeDay");
   const nightIcon = document.getElementById("modeNight");
   if (dayIcon) dayIcon.style.display = isNightMode ? "none" : "block";
   if (nightIcon) nightIcon.style.display = isNightMode ? "block" : "none";
-
   document.querySelectorAll('.inventory__car-img').forEach(img => {
     const slide = img.closest('.swiper-slide');
     const key = slide.getAttribute('data-car');
@@ -150,36 +130,25 @@ function applyMode() {
       img.src = isNightMode ? carData[key].nightCar : carData[key].dayCar;
     }
   });
-
   if (carSwiper) updateBackground(carSwiper.realIndex);
-
   updateHeaderState();
 }
-
 function updateHeaderState() {
   const heroSection = document.getElementById('hero');
   const inventorySection = document.getElementById('inventory');
   const welcomeSection = document.getElementById('welcome');
-
   if (!globalHeader) return;
-
-
   const pageWrapper = document.querySelector('.page-wrapper');
   if (!pageWrapper) return;
-
   const scrollY = pageWrapper.scrollTop; 
   const inventoryTop = inventorySection ? inventorySection.offsetTop : 0;
   const welcomeTop = welcomeSection ? welcomeSection.offsetTop : 0;
   const heritageSection = document.getElementById('heritage');
   const heritageTop = heritageSection ? heritageSection.offsetTop : 0;
-  
   const experienceSection = document.getElementById('experience');
   const experienceTop = experienceSection ? experienceSection.offsetTop : 0;
-  
   const footerSection = document.getElementById('footer');
   const footerTop = footerSection ? footerSection.offsetTop : 0;
-
-
   const headerOffset = 60;
   const triggerPoint = scrollY + headerOffset;
 
@@ -244,7 +213,6 @@ function updateHeaderState() {
   }
 }
 
-
 const pageWrapper = document.querySelector('.page-wrapper');
 if (pageWrapper) {
   pageWrapper.addEventListener('scroll', updateHeaderState);
@@ -269,8 +237,6 @@ const experienceSwiper = new Swiper('.experience__swiper', {
     prevEl: '#expPrev',
   }
 });
-
-
 
 const hamburger = document.querySelector(".hamburger");
 const menuOverlay = document.getElementById("menuOverlay");
