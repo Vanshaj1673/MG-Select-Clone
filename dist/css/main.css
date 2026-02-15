@@ -62,11 +62,6 @@
   font-family: inherit;
 }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 .page-body {
   background: #000000;
   color: #ffffff;
@@ -663,7 +658,6 @@ html {
   background: transparent;
   color: #ffffff;
   border-color: #ffffff;
-  /* Ensure border stays white or maybe user wants it opacity changed? User said "background color does not turn to white". default logic is fine if we just remove background change */
 }
 .cta-btn:hover .cta-btn__arrow {
   transform: translateX(6px);

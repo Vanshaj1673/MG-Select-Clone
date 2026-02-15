@@ -113,7 +113,7 @@
 
   &__desc {
     font-size: 18px;
-    color: #ffffff !important;
+    color: $color-white !important;
     opacity: 1 !important;
     margin-bottom: 30px;
     font-weight: 300;
@@ -246,5 +246,9 @@
       stroke: $color-white;
       stroke-width: 1;
     }
+  }
+
+  &__night {
+    display: none;
   }
 }

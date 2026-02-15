@@ -324,7 +324,6 @@
     background: transparent;
     color: $color-white;
     border-color: $color-white;
-    /* Ensure border stays white or maybe user wants it opacity changed? User said "background color does not turn to white". default logic is fine if we just remove background change */
 
     .cta-btn__arrow {
       transform: translateX(6px);

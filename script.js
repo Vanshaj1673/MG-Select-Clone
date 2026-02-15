@@ -1,4 +1,3 @@
-
 gsap.registerPlugin(ScrollTrigger);
 
 const heroVideo = document.querySelector(".hero__video");
@@ -116,7 +115,6 @@ function updateCarContent(realIndex) {
 function updateProgressBar(realIndex) {
   const progressFill = document.getElementById('carProgressFill');
   if (!progressFill) return;
-  // User request: 0-50% for first car, 50-100% for second car.
   if (realIndex === 0) {
     progressFill.style.left = '0%';
     progressFill.style.width = '50%';
@@ -155,7 +153,6 @@ function applyMode() {
 
   if (carSwiper) updateBackground(carSwiper.realIndex);
 
-  // In Inventory section, color depends on mode
   updateHeaderState();
 }
 
@@ -166,43 +163,34 @@ function updateHeaderState() {
 
   if (!globalHeader) return;
 
-  /* 
-     CRITICAL FIX: 
-     The scrolling happens inside .page-wrapper because of CSS `overflow-y: auto`.
-     Window scrollY will always be 0.
-     We must listen to scroll on .page-wrapper and use its scrollTop.
-  */
+
   const pageWrapper = document.querySelector('.page-wrapper');
   if (!pageWrapper) return;
 
-  const scrollY = pageWrapper.scrollTop; // Use wrapper's scrollTop
-  // Use offsetTop for more reliable section tracking
+  const scrollY = pageWrapper.scrollTop; 
   const inventoryTop = inventorySection ? inventorySection.offsetTop : 0;
   const welcomeTop = welcomeSection ? welcomeSection.offsetTop : 0;
-  // Get heritage section top
   const heritageSection = document.getElementById('heritage');
   const heritageTop = heritageSection ? heritageSection.offsetTop : 0;
-  // Get experience section top
-  // Get experience section top
+  
   const experienceSection = document.getElementById('experience');
   const experienceTop = experienceSection ? experienceSection.offsetTop : 0;
-  // Get footer top
+  
   const footerSection = document.getElementById('footer');
   const footerTop = footerSection ? footerSection.offsetTop : 0;
 
-  // Trigger when the header (approx 40px top + height) enters the new section.
-  // Let's use a safe buffer of 100px ensuring we are inside the section.
+
   const headerOffset = 60;
   const triggerPoint = scrollY + headerOffset;
 
   if (footerSection && triggerPoint >= footerTop) {
-    // Footer Section -> Hidden
+    
     globalHeader.classList.add('hidden');
     hamburgers.forEach(h => h.classList.add('hidden'));
     hamburgers.forEach(h => h.style.opacity = '0');
     hamburgers.forEach(h => h.style.pointerEvents = 'none');
   } else if (triggerPoint >= heritageTop) {
-    // Heritage Section -> Visible, Black Logo & Lines
+    
     globalHeader.classList.remove('hidden');
     hamburgers.forEach(h => h.style.opacity = '1');
     hamburgers.forEach(h => h.style.pointerEvents = 'auto');
@@ -212,7 +200,7 @@ function updateHeaderState() {
     hamburgers.forEach(h => h.classList.add('dark'));
 
   } else if (triggerPoint >= experienceTop) {
-    // Experience Section -> Visible, Black Logo & Lines
+    
     globalHeader.classList.remove('hidden');
     hamburgers.forEach(h => h.style.opacity = '1');
     hamburgers.forEach(h => h.style.pointerEvents = 'auto');
@@ -222,30 +210,30 @@ function updateHeaderState() {
     hamburgers.forEach(h => h.classList.add('dark'));
 
   } else if (triggerPoint >= welcomeTop) {
-    // Welcome Section ONLY -> Hidden
+    
     globalHeader.classList.add('hidden');
     hamburgers.forEach(h => h.classList.add('hidden'));
     hamburgers.forEach(h => h.style.opacity = '0');
     hamburgers.forEach(h => h.style.pointerEvents = 'none');
   } else if (triggerPoint >= inventoryTop) {
-    // Inventory Section Logic
+    
     globalHeader.classList.remove('hidden');
     hamburgers.forEach(h => h.style.opacity = '1');
     hamburgers.forEach(h => h.style.pointerEvents = 'auto');
 
     if (isNightMode) {
-      // Night Mode (Dark BG) -> White Logo & Lines
+      
       globalHeader.classList.remove('global-header--black');
       globalLogo.src = "assets/mg-select-final-logo-light.webp";
       hamburgers.forEach(h => h.classList.remove('dark'));
     } else {
-      // Day Mode (Light BG) -> Black Logo & Lines
+      
       globalHeader.classList.add('global-header--black');
       globalLogo.src = "assets/mg-select-final-logo-dark.webp";
       hamburgers.forEach(h => h.classList.add('dark'));
     }
   } else {
-    // Hero Section -> Always White
+    
     globalHeader.classList.remove('hidden');
     hamburgers.forEach(h => h.style.opacity = '1');
     hamburgers.forEach(h => h.style.pointerEvents = 'auto');
@@ -256,12 +244,12 @@ function updateHeaderState() {
   }
 }
 
-// Attach listener to page-wrapper, NOT window
+
 const pageWrapper = document.querySelector('.page-wrapper');
 if (pageWrapper) {
   pageWrapper.addEventListener('scroll', updateHeaderState);
 } else {
-  window.addEventListener('scroll', updateHeaderState); // Fallback
+  window.addEventListener('scroll', updateHeaderState); 
 }
 
 if (carSwiper) {
